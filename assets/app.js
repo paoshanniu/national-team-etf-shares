@@ -16,9 +16,21 @@
   var UP = "#a95035";
   var DOWN = "#1f6e75";
 
+  /* Half-up rounding for display. Raw shares are reported to 0.0001 亿份, so
+     values such as 741.265 sit exactly on a two-decimal rounding boundary;
+     binary floating point can otherwise render them as 741.26. */
+  function roundForDisplay(value, digits) {
+    var d = typeof digits === "number" ? digits : 2;
+    var n = Number(value);
+    if (!isFinite(n)) return n;
+    var factor = Math.pow(10, d);
+    var abs = Number(Math.abs(n).toFixed(10));
+    var rounded = Math.floor(abs * factor + 0.5 + 1e-9) / factor;
+    return n < 0 ? -rounded : rounded;
+  }
   function fmt(value, digits) {
     var d = typeof digits === "number" ? digits : 2;
-    return Number(value).toLocaleString("en-US", {
+    return roundForDisplay(value, d).toLocaleString("en-US", {
       minimumFractionDigits: d, maximumFractionDigits: d
     });
   }
