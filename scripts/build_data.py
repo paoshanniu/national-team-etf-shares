@@ -18,7 +18,7 @@ from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-AS_OF = "20261217"
+AS_OF = "20261218"
 YTD_BASE = "20251231"
 
 # The six baskets are reconstructed from the reference chart. Only 588000 is

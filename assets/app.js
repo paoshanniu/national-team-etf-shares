@@ -291,7 +291,7 @@
     var snap = mixSnapshot(mixBasis);
     if (donutTotal) donutTotal.textContent = fmt(snap.total);
     if (donutKicker) donutKicker.textContent = isLatest ? "六类合计 · 亿份" : "2025年末 · 亿份";
-    if (donutAsOf) donutAsOf.textContent = isLatest ? "FY 2026 · 12.17" : "FY 2025 · 12.31";
+  if (donutAsOf) donutAsOf.textContent = isLatest ? "FY 2026 · 12.18" : "FY 2025 · 12.31";
     D.categories.forEach(function (c) {
       var weightEl = document.querySelector('[data-mix-weight="' + c.id + '"]');
       var subEl = document.querySelector('[data-mix-sub="' + c.id + '"]');
@@ -316,7 +316,7 @@
         }]
       });
     }
-    if (mixEl) mixEl.setAttribute("aria-label", "六类宽基ETF份额构成环形图，" + (isLatest ? "截至2026年12月17日" : "2025年末") + "，科创50占" + fmt(snap.weights.star50) + "%，创业板占" + fmt(snap.weights.chinext) + "%");
+  if (mixEl) mixEl.setAttribute("aria-label", "六类宽基ETF份额构成环形图，" + (isLatest ? "截至2026年12月18日" : "2025年末") + "，科创50占" + fmt(snap.weights.star50) + "%，创业板占" + fmt(snap.weights.chinext) + "%");
     var buttons = document.querySelectorAll("#mixToggle button");
     Array.prototype.forEach.call(buttons, function (b) {
       var on = b.getAttribute("data-basis") === mixBasis;
