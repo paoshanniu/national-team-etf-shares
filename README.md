@@ -80,7 +80,8 @@ national-team-etf-shares/
 │  └─ national-team-etf-shares-latest.csv    最新 19 只 ETF 的横截面明细
 └─ scripts/
    ├─ build_data.py                          由份额缓存生成 shares-data.js 与 CSV
-   └─ make_og.py                             生成分享封面（Pillow + NumPy）
+   ├─ make_og.py                             生成分享封面（Pillow + NumPy）
+   └─ archive_to_library.py                 发布核验后归档一份静态快照到 MR.牛本地资料库
 ```
 
 ## 更新数据
@@ -93,6 +94,19 @@ python -X utf8 scripts\make_og.py
 ```
 
 说明：`shares-data.js` 中的 `asOf`、`summary`、`categories`、`etfs` 会一起更新；页面正文里的静态标题/摘要数字（如「截至 2026.12.23」「六类合计 5,289.65 亿份」「年内 −2.82%」等）是制表时的快照，**下次更新数据时需要同步改 HTML 文案和 `<title>` / meta**，不能只重跑脚本。字体子集也只覆盖当前页面用到的汉字，新增文案后需重新生成子集。
+
+## 更新后入库（MR.牛本地资料库）
+
+每次线上发布并核验成功后，把该日期的静态快照存入 `MR.牛资料库`（`http://127.0.0.1:8899/`），分类「研究」，搜索标签含「国家队 / ETF / 宽基 / 份额 / 看板 / 汇金系」：
+
+```powershell
+python -X utf8 scripts\archive_to_library.py
+```
+
+- 标题：`国家队宽基ETF份额看板 YYYY-MM-DD`；日期取 `shares-data.js` 的 `asOf`。
+- 入库内容：`index.html`、完整 `assets/`（含本地 ECharts、字体、封面）、`README.md`、两份 CSV；合计约 2 MB / 12 个文件，可离线打开。
+- 脚本先复制到独立暂存目录再入库，因此资料库中的是**定格的快照**，后续更新不会改动历史存档；同一天标题已存在时直接返回 `already_archived`，重跑不重复入库。
+- 只在发布及线上核验成功后执行；若发布失败，不写入新条目。
 
 ## 技术
 
