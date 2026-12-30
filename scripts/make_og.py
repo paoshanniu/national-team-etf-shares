@@ -98,12 +98,12 @@ def main() -> None:
 
     # Headline block.
     text(draw, (84, 172), "国家队 · 宽基ETF份额全景", path=SERIF, size=43, weight="Bold", fill="#edc782")
-    text(draw, (80, 239), "5,469.11", path=SERIF, size=150, weight="Bold", fill="#fff9ea")
-    num_w = draw.textlength("5,469.11", font=font(SERIF, 150, "Bold"))
+    text(draw, (80, 239), "5,474.71", path=SERIF, size=150, weight="Bold", fill="#fff9ea")
+    num_w = draw.textlength("5,474.71", font=font(SERIF, 150, "Bold"))
     text(draw, (80 + num_w + 24, 334), "亿份", path=SERIF, size=40, weight="Bold", fill=gold_soft)
-    text(draw, (84, 440), "六类合计 · 截至 2026.12.28", path=SANS, size=29, weight="Medium", fill="#e6ede7")
+    text(draw, (84, 440), "六类合计 · 截至 2026.12.29", path=SANS, size=29, weight="Medium", fill="#e6ede7")
     # Daily change capsule.
-    pill_text = "较上日  +76.39 亿份 · +1.42%"
+    pill_text = "较上日  +5.60 亿份 · +0.10%"
     pf = font(SANS, 22, "Bold")
     pw = int(draw.textlength(pill_text, font=pf))
     draw.rounded_rectangle([84, 498, 84 + pw + 44, 548], radius=25, fill="#12464f", outline="#367f82", width=1)
@@ -114,11 +114,11 @@ def main() -> None:
     draw.text((rx, 196), "六类构成", font=font(SANS, 17, "Bold"), fill="#c1d3cf")
     draw.text((rz := 1116, 196), "份额占比", font=font(SANS, 15, "Regular"), fill="#8fa9a7", anchor="ra")
     items = [
-        ("科创50", "36.60%", "#8fa8d6"),
-        ("沪深300", "27.93%", "#d6a653"),
-        ("创业板", "17.07%", "#d98568"),
-        ("中证1000", "8.14%", "#b59276"),
-        ("中证500", "5.17%", "#88bfb4"),
+        ("科创50", "36.47%", "#8fa8d6"),
+        ("沪深300", "27.84%", "#d6a653"),
+        ("创业板", "17.18%", "#d98568"),
+        ("中证1000", "8.26%", "#b59276"),
+        ("中证500", "5.14%", "#88bfb4"),
         ("上证50", "5.10%", "#67a3ae"),
     ]
     for i, (name, pct, color) in enumerate(items):
